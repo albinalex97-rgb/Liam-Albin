@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Holy Baptism of Serah Clare Abex</title>
+
+
+  <meta property="og:title" content="Holy Baptism Invitation — Serah Clare Abex" />
+  <meta property="og:description" content="Sunday, 27th December 2026 at 11:30 AM · Sacred Heart Church, Ayavana" />
+  <meta property="og:image" content="https://MATH9955.github.io/Serah-Baptism-Invitation/photo1.jpg" />
+  <meta property="og:url" content="https://MATH9955.github.io/Serah-Baptism-Invitation/" />
+  <meta property="og:type" content="website" />
+
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Dancing Script (Script), Cormorant Garamond (Serif), Montserrat (Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Dancing+Script&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind Theme Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#fffafb',
+            blush: '#fdf2f4',
+            blushDeep: '#f9e2e7',
+            roseGold: '#b76e79',
+            warmGold: '#d4a373',
+            mauve: '#4a3539',
+            mauveSoft: '#73575d',
+          },
+          fontFamily: {
+            script: ['"Dancing Script"', 'cursive'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Montserrat"', 'sans-serif'],
+          },
+          boxShadow: {
+            'floral': '0 14px 38px -12px rgba(183, 110, 121, 0.24)',
+            'gold-glow': '0 10px 26px -8px rgba(183, 110, 121, 0.42)',
+            'seal': '0 10px 24px -4px rgba(183, 110, 121, 0.45), inset 0 2px 6px rgba(255, 255, 255, 0.45)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base Page Styling */
+    body {
+      background-color: #fffafb;
+      color: #4a3539;
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Lock scroll while the opening floral cover is visible */
+    body.locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    /* Soft Watercolor Blush & Champagne Background Wash */
+    .watercolor-bg {
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(249, 226, 231, 0.85) 0%, transparent 46%),
+        radial-gradient(circle at 88% 24%, rgba(253, 242, 244, 0.9) 0%, transparent 44%),
+        radial-gradient(circle at 18% 68%, rgba(249, 226, 231, 0.65) 0%, transparent 45%),
+        radial-gradient(circle at 85% 86%, rgba(212, 163, 115, 0.18) 0%, transparent 42%);
+    }
+
+    /* Metallic Rose-Gold Gradients */
+    .rose-gold-gradient {
+      background: linear-gradient(135deg, #c9818c 0%, #b76e79 52%, #d4a373 100%);
+    }
+
+    .wax-seal-bg {
+      background: radial-gradient(circle at 32% 28%, #e2b494 0%, #c8838c 48%, #a65c67 100%);
+    }
+
+    /* Opening Cover Transition */
+    #opening-overlay {
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.9s;
+    }
+
+    #opening-overlay.opened {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Smooth Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Slideshow Crossfade & Gentle Zoom */
+    .slide-item {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transform: scale(1.05);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .slide-item.active {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    /* Ambient Falling Rose Petals */
+    .petal {
+      position: fixed;
+      top: -10vh;
+      pointer-events: none;
+      z-index: 20;
+      opacity: 0;
+      will-change: transform, opacity;
+      animation-name: fallPetal;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes fallPetal {
+      0% {
+        transform: translate3d(0, -10vh, 0) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.62;
+      }
+      50% {
+        transform: translate3d(var(--sway, 34px), 50vh, 0) rotate(175deg);
+        opacity: 0.52;
+      }
+      88% {
+        opacity: 0.38;
+      }
+      100% {
+        transform: translate3d(calc(var(--sway, 34px) * -0.55), 112vh, 0) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Subtle Wax Seal Float */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .animate-float {
+      animation: gentleFloat 4.2s ease-in-out infinite;
+    }
+
+    /* Music Playing Pulse Ring */
+    @keyframes musicPulse {
+      0% { box-shadow: 0 0 0 0 rgba(183, 110, 121, 0.45); }
+      70% { box-shadow: 0 0 0 11px rgba(183, 110, 121, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(183, 110, 121, 0); }
+    }
+
+    .music-playing {
+      animation: musicPulse 2.2s infinite;
+    }
+
+    /* Steady Tabular Digits for Countdown */
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+
+<body class="locked watercolor-bg min-h-screen selection:bg-blushDeep selection:text-mauve">
+
+  <!-- =====================================================================
+       AMBIENT FALLING ROSE PETALS LAYER
+       ===================================================================== -->
+  <div id="petals-container" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       1. OPENING REVEAL COVER (FLORAL WAX SEAL INVITATION)
+       ===================================================================== -->
+  <div id="opening-overlay"
+       class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-[#fffafb] via-[#fdf2f4] to-[#f9e2e7]">
+
+    <!-- Top-Left Floral Corner Ornament -->
+    <svg class="absolute top-0 left-0 w-36 sm:w-56 h-auto pointer-events-none" viewBox="0 0 220 220" fill="none">
+      <path d="M10 10 C65 16, 120 42, 165 10" stroke="#d4a373" stroke-width="1.2" stroke-opacity="0.55"/>
+      <path d="M10 10 C16 68, 42 120, 10 165" stroke="#d4a373" stroke-width="1.2" stroke-opacity="0.55"/>
+      <circle cx="52" cy="52" r="26" fill="#f9e2e7" fill-opacity="0.9"/>
+      <circle cx="52" cy="52" r="15" fill="#b76e79" fill-opacity="0.28"/>
+      <circle cx="96" cy="30" r="14" fill="#fdf2f4"/>
+      <circle cx="30" cy="96" r="15" fill="#fdf2f4"/>
+      <ellipse cx="102" cy="70" rx="12" ry="5" transform="rotate(-18 102 70)" fill="#b2c2b0" fill-opacity="0.5"/>
+      <ellipse cx="70" cy="102" rx="12" ry="5" transform="rotate(68 70 102)" fill="#b2c2b0" fill-opacity="0.5"/>
+    </svg>
+
+    <!-- Bottom-Right Floral Corner Ornament -->
+    <svg class="absolute bottom-0 right-0 w-36 sm:w-56 h-auto rotate-180 pointer-events-none" viewBox="0 0 220 220" fill="none">
+      <path d="M10 10 C65 16, 120 42, 165 10" stroke="#d4a373" stroke-width="1.2" stroke-opacity="0.55"/>
+      <path d="M10 10 C16 68, 42 120, 10 165" stroke="#d4a373" stroke-width="1.2" stroke-opacity="0.55"/>
+      <circle cx="52" cy="52" r="26" fill="#f9e2e7" fill-opacity="0.9"/>
+      <circle cx="52" cy="52" r="15" fill="#b76e79" fill-opacity="0.28"/>
+      <circle cx="96" cy="30" r="14" fill="#fdf2f4"/>
+      <circle cx="30" cy="96" r="15" fill="#fdf2f4"/>
+      <ellipse cx="102" cy="70" rx="12" ry="5" transform="rotate(-18 102 70)" fill="#b2c2b0" fill-opacity="0.5"/>
+      <ellipse cx="70" cy="102" rx="12" ry="5" transform="rotate(68 70 102)" fill="#b2c2b0" fill-opacity="0.5"/>
+    </svg>
+
+    <!-- Central Cover Card -->
+    <div class="relative w-full max-w-md bg-ivory/92 backdrop-blur-md rounded-3xl p-7 sm:p-10 text-center shadow-floral border border-warmGold/40">
+      <!-- Inner Delicate Gold Border -->
+      <div class="pointer-events-none absolute inset-3 rounded-2xl border border-roseGold/25"></div>
+
+      <!-- Rose-Gold Wax Seal with Monogram "S" -->
+      <div class="animate-float relative mx-auto mb-6 w-20 h-20 rounded-full wax-seal-bg shadow-seal flex items-center justify-center border-2 border-white/50">
+        <div class="w-16 h-16 rounded-full border border-white/45 flex items-center justify-center">
+          <span class="font-script text-4xl text-ivory leading-none pt-1 drop-shadow-sm">S</span>
+        </div>
+      </div>
+
+      <p class="font-sans text-[11px] sm:text-xs uppercase tracking-[0.26em] text-mauveSoft mb-2.5">
+        You Are Cordially Invited to the
+      </p>
+
+      <h2 class="font-serif text-lg sm:text-xl uppercase tracking-[0.22em] text-roseGold font-semibold mb-2">
+        Holy Baptism
+      </h2>
+
+      <h1 class="font-script text-5xl sm:text-6xl text-mauve leading-tight mb-4 px-1">
+        Serah Clare Abex
+      </h1>
+
+      <!-- Floral Divider -->
+      <div class="flex items-center justify-center gap-3 my-5">
+        <span class="h-px w-12 bg-gradient-to-r from-transparent to-warmGold/70"></span>
+        <svg class="w-4 h-4 text-roseGold" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C13.6 6.2 18 7.8 18 12C18 15.5 15 18 12 22C9 18 6 15.5 6 12C6 7.8 10.4 6.2 12 2Z" opacity="0.82"/>
+        </svg>
+        <span class="h-px w-12 bg-gradient-to-l from-transparent to-warmGold/70"></span>
+      </div>
+
+      <p class="font-serif italic text-base sm:text-lg text-mauveSoft mb-7">
+        Sunday, 27th December 2026
+      </p>
+
+      <!-- Open Invitation Button -->
+      <button id="open-invitation-btn"
+              type="button"
+              class="group inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full rose-gold-gradient text-white font-sans text-xs sm:text-sm font-medium uppercase tracking-[0.18em] shadow-gold-glow hover:brightness-105 active:scale-95 transition-all duration-300 cursor-pointer">
+        <svg class="w-4 h-4 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 6h16v12H4z"/>
+          <path d="m4 6 8 7 8-7"/>
+        </svg>
+        <span>Open Invitation</span>
+      </button>
+
+      <p class="mt-4 text-[11px] text-mauveSoft/75 font-sans">
+        Tap to open with music
+      </p>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MAIN INVITATION CONTENT
+       ===================================================================== -->
+  <main class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-14 space-y-10 sm:space-y-14">
+
+    <!-- ===================================================================
+         2. HERO HEADER & ARCHED FLORAL PHOTO SLIDESHOW FRAME
+         =================================================================== -->
+    <section class="relative bg-ivory/92 backdrop-blur-sm rounded-[2rem] border border-warmGold/35 shadow-floral px-5 py-10 sm:px-12 sm:py-14 text-center overflow-hidden">
+
+      <!-- Corner Floral Ornaments -->
+      <svg class="absolute top-0 left-0 w-28 sm:w-40 h-auto pointer-events-none opacity-85" viewBox="0 0 180 180" fill="none">
+        <path d="M8 8 C55 12, 95 35, 130 8" stroke="#d4a373" stroke-width="1.1" stroke-opacity="0.5"/>
+        <path d="M8 8 C12 55, 35 95, 8 130" stroke="#d4a373" stroke-width="1.1" stroke-opacity="0.5"/>
+        <circle cx="42" cy="42" r="20" fill="#f9e2e7"/>
+        <circle cx="42" cy="42" r="11" fill="#b76e79" fill-opacity="0.32"/>
+        <circle cx="74" cy="25" r="11" fill="#fdf2f4"/>
+        <circle cx="25" cy="74" r="12" fill="#fdf2f4"/>
+        <ellipse cx="82" cy="56" rx="10" ry="4.5" transform="rotate(-20 82 56)" fill="#b2c2b0" fill-opacity="0.55"/>
+        <ellipse cx="56" cy="82" rx="10" ry="4.5" transform="rotate(70 56 82)" fill="#b2c2b0" fill-opacity="0.55"/>
+      </svg>
+
+      <svg class="absolute top-0 right-0 w-28 sm:w-40 h-auto pointer-events-none opacity-85 -scale-x-100" viewBox="0 0 180 180" fill="none">
+        <path d="M8 8 C55 12, 95 35, 130 8" stroke="#d4a373" stroke-width="1.1" stroke-opacity="0.5"/>
+        <path d="M8 8 C12 55, 35 95, 8 130" stroke="#d4a373" stroke-width="1.1" stroke-opacity="0.5"/>
+        <circle cx="42" cy="42" r="20" fill="#f9e2e7"/>
+        <circle cx="42" cy="42" r="11" fill="#b76e79" fill-opacity="0.32"/>
+        <circle cx="74" cy="25" r="11" fill="#fdf2f4"/>
+        <circle cx="25" cy="74" r="12" fill="#fdf2f4"/>
+        <ellipse cx="82" cy="56" rx="10" ry="4.5" transform="rotate(-20 82 56)" fill="#b2c2b0" fill-opacity="0.55"/>
+        <ellipse cx="56" cy="82" rx="10" ry="4.5" transform="rotate(70 56 82)" fill="#b2c2b0" fill-opacity="0.55"/>
+      </svg>
+
+      <div class="relative z-10 flex flex-col items-center">
+        <!-- Subtle Cross & Dove Floral Motif -->
+        <div class="flex items-center justify-center gap-3 mb-4">
+          <span class="h-px w-10 bg-gradient-to-r from-transparent to-warmGold/65"></span>
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blush border border-warmGold/35">
+            <svg class="w-4 h-4 text-roseGold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M12 3v18M7 8h10"/>
+            </svg>
+            <span class="font-sans text-[10px] sm:text-xs font-medium uppercase tracking-[0.26em] text-mauveSoft">
+              Holy Baptism of
+            </span>
+          </div>
+          <span class="h-px w-10 bg-gradient-to-l from-transparent to-warmGold/65"></span>
+        </div>
+
+        <h1 class="font-script text-5xl sm:text-7xl text-mauve leading-tight mt-1 mb-2 drop-shadow-sm">
+          Serah Clare Abex
+        </h1>
+
+        <p class="font-sans text-xs sm:text-sm uppercase tracking-[0.22em] text-roseGold font-medium mb-8">
+          Sunday, 27th December 2026
+        </p>
+
+        <!-- Ornate Arched Floral Photo Slideshow Frame -->
+        <div class="relative mx-auto flex flex-col items-center">
+          <div id="slideshow-frame"
+               class="relative w-64 sm:w-72 p-2.5 rounded-t-[150px] rounded-b-[28px] bg-gradient-to-b from-warmGold/45 via-roseGold/35 to-warmGold/35 shadow-floral select-none">
+
+            <!-- Inner Arch Viewport -->
+            <div id="slideshow-viewport"
+                 class="relative w-full h-76 sm:h-84 rounded-t-[140px] rounded-b-[20px] overflow-hidden bg-gradient-to-b from-[#fff7f9] to-[#f9e2e7] border-2 border-ivory flex items-center justify-center touch-pan-y"
+                 style="height: 20rem;">
+
+              <!-- Graceful Floral Monogram Fallback (displayed if hosted photos are not present yet) -->
+              <div id="monogram-fallback" class="flex flex-col items-center justify-center p-5 text-center">
+                <svg class="w-36 h-36 sm:w-40 sm:h-40 mb-2" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="90" cy="88" r="64" fill="#fffafb" fill-opacity="0.86" stroke="#d4a373" stroke-width="1.2" stroke-dasharray="4 4"/>
+                  <path d="M40 122 C35 92, 48 62, 74 46" stroke="#b2c2b0" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M140 122 C145 92, 132 62, 106 46" stroke="#b2c2b0" stroke-width="1.5" stroke-linecap="round"/>
+                  <ellipse cx="42" cy="96" rx="7" ry="3.5" transform="rotate(-35 42 96)" fill="#b2c2b0" fill-opacity="0.7"/>
+                  <ellipse cx="51" cy="72" rx="7" ry="3.5" transform="rotate(-55 51 72)" fill="#b2c2b0" fill-opacity="0.7"/>
+                  <ellipse cx="138" cy="96" rx="7" ry="3.5" transform="rotate(35 138 96)" fill="#b2c2b0" fill-opacity="0.7"/>
+                  <ellipse cx="129" cy="72" rx="7" ry="3.5" transform="rotate(55 129 72)" fill="#b2c2b0" fill-opacity="0.7"/>
+                  <!-- Subtle Dove Silhouette -->
+                  <path d="M90 50 C84 42, 70 44, 68 54 C74 54, 80 57, 85 62 C77 63, 69 68, 66 75 C76 74, 86 71, 92 65 C98 71, 108 74, 118 75 C115 68, 107 63, 99 62 C104 57, 110 54, 116 54 C114 44, 100 42, 90 50 Z" fill="#b76e79" fill-opacity="0.28" stroke="#d4a373" stroke-width="1.1"/>
+                  <text x="90" y="122" text-anchor="middle" font-family="'Dancing Script', cursive" font-size="56" fill="#4a3539" opacity="0.9">S</text>
+                  <circle cx="90" cy="147" r="8" fill="#f4c7d2"/>
+                  <circle cx="90" cy="147" r="3.5" fill="#d4a373"/>
+                  <circle cx="74" cy="142" r="6" fill="#f9e2e7"/>
+                  <circle cx="106" cy="142" r="6" fill="#f9e2e7"/>
+                </svg>
+                <p class="font-script text-3xl text-mauve leading-none">Serah Clare Abex</p>
+                <p class="font-sans text-[10px] uppercase tracking-[0.22em] text-roseGold mt-2">
+                  27 &bull; 12 &bull; 2026
+                </p>
+              </div>
+
+              <!-- Dynamic Hosted Slides Container -->
+              <div id="slides-track" class="hidden absolute inset-0 w-full h-full"></div>
+
+              <!-- Previous / Next Controls (Shown automatically when 2+ photos load) -->
+              <button id="slide-prev-btn"
+                      type="button"
+                      aria-label="Previous photo"
+                      class="hidden absolute left-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-ivory/80 hover:bg-ivory text-mauve border border-warmGold/40 shadow-sm items-center justify-center transition-all cursor-pointer active:scale-95">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 18 9 12 15 6"/>
+                </svg>
+              </button>
+
+              <button id="slide-next-btn"
+                      type="button"
+                      aria-label="Next photo"
+                      class="hidden absolute right-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-ivory/80 hover:bg-ivory text-mauve border border-warmGold/40 shadow-sm items-center justify-center transition-all cursor-pointer active:scale-95">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6"/>
+                </svg>
+              </button>
+
+              <!-- Subtle Dot Indicators -->
+              <div id="slide-dots"
+                   class="hidden absolute bottom-2.5 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-mauve/35 backdrop-blur-sm">
+              </div>
+            </div>
+
+            <!-- Decorative Floral Cluster (Bottom-Left) -->
+            <svg class="absolute -bottom-4 -left-5 w-20 h-20 pointer-events-none drop-shadow-sm z-10" viewBox="0 0 90 90" fill="none">
+              <ellipse cx="22" cy="54" rx="14" ry="6" transform="rotate(-30 22 54)" fill="#b2c2b0" fill-opacity="0.8"/>
+              <ellipse cx="52" cy="68" rx="14" ry="6" transform="rotate(15 52 68)" fill="#b2c2b0" fill-opacity="0.8"/>
+              <circle cx="38" cy="52" r="16" fill="#f5c6d2"/>
+              <circle cx="38" cy="52" r="9" fill="#b76e79" fill-opacity="0.55"/>
+              <circle cx="38" cy="52" r="3.5" fill="#fffafb"/>
+              <circle cx="58" cy="48" r="10" fill="#f9e2e7"/>
+              <circle cx="58" cy="48" r="4" fill="#d4a373" fill-opacity="0.8"/>
+            </svg>
+
+            <!-- Decorative Floral Cluster (Top-Right) -->
+            <svg class="absolute -top-3 -right-4 w-16 h-16 pointer-events-none drop-shadow-sm z-10" viewBox="0 0 80 80" fill="none">
+              <ellipse cx="52" cy="24" rx="11" ry="5" transform="rotate(-40 52 24)" fill="#b2c2b0" fill-opacity="0.8"/>
+              <circle cx="42" cy="38" r="12" fill="#f9e2e7"/>
+              <circle cx="42" cy="38" r="6" fill="#b76e79" fill-opacity="0.5"/>
+              <circle cx="28" cy="26" r="8" fill="#f5c6d2"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Date & Venue Highlight Strip -->
+        <div class="mt-9 pt-6 border-t border-warmGold/25 w-full max-w-md flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-sm text-mauveSoft">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-roseGold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            <span class="font-medium">27 Dec 2026 &bull; 11:30 AM</span>
+          </div>
+          <span class="hidden sm:inline text-warmGold/60">|</span>
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-roseGold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span class="font-medium">Sacred Heart Church, Ayavana</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. BIBLE VERSE CARD (1 Samuel 1:27)
+         =================================================================== -->
+    <section class="reveal relative bg-gradient-to-br from-blush via-ivory to-blushDeep/55 rounded-3xl border border-warmGold/35 p-7 sm:p-10 text-center shadow-floral">
+      <div class="pointer-events-none absolute inset-2.5 rounded-2xl border border-roseGold/20"></div>
+
+      <svg class="w-10 h-10 mx-auto mb-3 text-roseGold" viewBox="0 0 48 48" fill="none">
+        <path d="M24 8 C26 16, 32 22, 40 24 C32 26, 26 32, 24 40 C22 32, 16 26, 8 24 C16 22, 22 16, 24 8 Z" fill="#f9e2e7" stroke="#d4a373" stroke-width="1.2"/>
+        <circle cx="24" cy="24" r="3" fill="#b76e79"/>
+      </svg>
+
+      <blockquote class="relative z-10 font-serif italic text-xl sm:text-2xl text-mauve leading-relaxed max-w-xl mx-auto">
+        &ldquo;For this child I prayed, and the Lord has granted the desires of my heart.&rdquo;
+      </blockquote>
+
+      <div class="flex items-center justify-center gap-3 mt-4">
+        <span class="h-px w-8 bg-warmGold/55"></span>
+        <cite class="not-italic font-sans text-xs uppercase tracking-[0.22em] text-roseGold font-semibold">
+          1 Samuel 1:27
+        </cite>
+        <span class="h-px w-8 bg-warmGold/55"></span>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. LIVE COUNTDOWN TIMER (Sunday, Dec 27, 2026 · 11:30 AM IST)
+         =================================================================== -->
+    <section class="reveal bg-ivory/92 backdrop-blur-sm rounded-3xl border border-warmGold/35 p-6 sm:p-10 text-center shadow-floral">
+      <p class="font-sans text-[11px] uppercase tracking-[0.26em] text-roseGold font-semibold mb-1">
+        Counting Down To The Blessed Day
+      </p>
+      <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-mauve mb-6">
+        Sunday, 27th December 2026
+      </h2>
+
+      <div id="countdown-grid" class="grid grid-cols-4 gap-2.5 sm:gap-5 max-w-lg mx-auto">
+        <div class="bg-gradient-to-b from-blush to-ivory rounded-2xl border border-warmGold/35 py-4 px-2 shadow-sm">
+          <span id="cd-days" class="block font-serif text-3xl sm:text-5xl font-semibold text-mauve tabular-nums">00</span>
+          <span class="block mt-1 font-sans text-[10px] sm:text-xs uppercase tracking-[0.16em] text-mauveSoft">Days</span>
+        </div>
+        <div class="bg-gradient-to-b from-blush to-ivory rounded-2xl border border-warmGold/35 py-4 px-2 shadow-sm">
+          <span id="cd-hours" class="block font-serif text-3xl sm:text-5xl font-semibold text-mauve tabular-nums">00</span>
+          <span class="block mt-1 font-sans text-[10px] sm:text-xs uppercase tracking-[0.16em] text-mauveSoft">Hours</span>
+        </div>
+        <div class="bg-gradient-to-b from-blush to-ivory rounded-2xl border border-warmGold/35 py-4 px-2 shadow-sm">
+          <span id="cd-minutes" class="block font-serif text-3xl sm:text-5xl font-semibold text-mauve tabular-nums">00</span>
+          <span class="block mt-1 font-sans text-[10px] sm:text-xs uppercase tracking-[0.16em] text-mauveSoft">Minutes</span>
+        </div>
+        <div class="bg-gradient-to-b from-blush to-ivory rounded-2xl border border-warmGold/35 py-4 px-2 shadow-sm">
+          <span id="cd-seconds" class="block font-serif text-3xl sm:text-5xl font-semibold text-roseGold tabular-nums">00</span>
+          <span class="block mt-1 font-sans text-[10px] sm:text-xs uppercase tracking-[0.16em] text-mauveSoft">Seconds</span>
+        </div>
+      </div>
+
+      <!-- Displayed once the celebration begins -->
+      <div id="countdown-celebration" class="hidden mt-4 py-4 px-6 rounded-2xl bg-blush border border-warmGold/40">
+        <p class="font-script text-3xl sm:text-4xl text-mauve">
+          Celebrating Serah's Blessed Day!
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. FAMILY DETAILS CARD
+         =================================================================== -->
+    <section class="reveal bg-ivory/92 backdrop-blur-sm rounded-3xl border border-warmGold/35 p-7 sm:p-11 text-center shadow-floral">
+      <p class="font-sans text-[11px] uppercase tracking-[0.26em] text-roseGold font-semibold mb-1">
+        Surrounded By Love
+      </p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-mauve mb-2">
+        Family &amp; Blessings
+      </h2>
+
+      <div class="flex items-center justify-center gap-3 mb-8">
+        <span class="h-px w-14 bg-gradient-to-r from-transparent to-warmGold/70"></span>
+        <span class="w-2 h-2 rounded-full bg-roseGold/70"></span>
+        <span class="h-px w-14 bg-gradient-to-l from-transparent to-warmGold/70"></span>
+      </div>
+
+      <!-- Parents -->
+      <div class="bg-blush rounded-2xl border border-warmGold/30 p-5 sm:p-6 mb-5">
+        <p class="font-sans text-[11px] uppercase tracking-[0.22em] text-roseGold font-semibold mb-2">
+          Daughter of
+        </p>
+        <p class="font-serif text-2xl sm:text-3xl font-semibold text-mauve leading-snug">
+          Mr. Abex Mavin <span class="text-xl sm:text-2xl font-normal italic text-mauveSoft">(Mathews)</span>
+          <span class="block sm:inline font-script text-3xl text-roseGold mx-2">&amp;</span>
+          Mrs. Mariya Joshy
+        </p>
+      </div>
+
+      <!-- Grandparents -->
+      <div class="bg-ivory rounded-2xl border border-warmGold/30 p-5 sm:p-6 mb-5 shadow-sm">
+        <p class="font-sans text-[11px] uppercase tracking-[0.22em] text-roseGold font-semibold mb-4">
+          Granddaughter of
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+          <div class="bg-blush/55 rounded-xl border border-warmGold/25 p-4">
+            <p class="font-serif text-xl sm:text-2xl font-medium text-mauve leading-snug">
+              Mr. Mavin C
+              <span class="block text-roseGold text-base font-sans my-0.5">&amp;</span>
+              Mrs. Caroline Ignatius
+            </p>
+          </div>
+          <div class="bg-blush/55 rounded-xl border border-warmGold/25 p-4">
+            <p class="font-serif text-xl sm:text-2xl font-medium text-mauve leading-snug">
+              Mr. Joshy Abraham
+              <span class="block text-roseGold text-base font-sans my-0.5">&amp;</span>
+              Mrs. Reena Joshy
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Godparents -->
+      <div class="bg-gradient-to-r from-blush/50 via-blushDeep/60 to-blush/50 rounded-2xl border border-warmGold/35 p-5 sm:p-6">
+        <p class="font-sans text-[11px] uppercase tracking-[0.22em] text-roseGold font-semibold mb-1.5">
+          Godparents
+        </p>
+        <p class="font-serif text-2xl font-semibold text-mauve">
+          Mavin <span class="font-script text-2xl text-roseGold mx-1">&amp;</span> Caroline
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. EVENT SCHEDULE / TIMELINE (ONLY 2 ITEMS)
+         =================================================================== -->
+    <section class="reveal bg-ivory/92 backdrop-blur-sm rounded-3xl border border-warmGold/35 p-7 sm:p-11 shadow-floral">
+      <div class="text-center mb-9">
+        <p class="font-sans text-[11px] uppercase tracking-[0.26em] text-roseGold font-semibold mb-1">
+          Order of Celebration
+        </p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-mauve">
+          Event Schedule
+        </h2>
+        <p class="font-serif italic text-base sm:text-lg text-mauveSoft mt-1">
+          Sunday, 27th December 2026
+        </p>
+      </div>
+
+      <!-- Two-Item Vertical Floral Timeline -->
+      <div class="relative max-w-lg mx-auto pl-9 sm:pl-11 space-y-7 before:content-[''] before:absolute before:left-[15px] sm:before:left-[19px] before:top-3 before:bottom-3 before:w-px before:bg-gradient-to-b before:from-roseGold/60 before:via-warmGold/60 before:to-roseGold/30">
+
+        <!-- Item 1: Holy Baptism Ceremony -->
+        <div class="relative">
+          <span class="absolute -left-9 sm:-left-11 top-1 w-8 h-8 rounded-full bg-blush border-2 border-roseGold flex items-center justify-center shadow-sm">
+            <svg class="w-3.5 h-3.5 text-roseGold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 3v18M7 8h10"/>
+            </svg>
+          </span>
+          <div class="bg-gradient-to-br from-blush to-ivory rounded-2xl border border-warmGold/40 p-5 shadow-sm">
+            <span class="inline-block font-sans text-xs font-semibold uppercase tracking-[0.16em] text-white rose-gold-gradient px-3.5 py-1 rounded-full mb-2.5">
+              11:30 AM
+            </span>
+            <h3 class="font-serif text-2xl font-semibold text-mauve">
+              Holy Baptism Ceremony
+            </h3>
+            <p class="font-sans text-xs sm:text-sm text-mauveSoft mt-1.5 leading-relaxed">
+              Sacred Heart Church, Ayavana
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 2: Reception -->
+        <div class="relative">
+          <span class="absolute -left-9 sm:-left-11 top-1 w-8 h-8 rounded-full bg-blush border-2 border-warmGold flex items-center justify-center shadow-sm">
+            <svg class="w-3.5 h-3.5 text-warmGold" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </span>
+          <div class="bg-ivory rounded-2xl border border-warmGold/35 p-5 shadow-sm">
+            <span class="inline-block font-sans text-xs font-semibold uppercase tracking-[0.16em] text-roseGold bg-blush px-3.5 py-1 rounded-full mb-2.5">
+              Following the Ceremony
+            </span>
+            <h3 class="font-serif text-2xl font-semibold text-mauve">
+              Reception
+            </h3>
+            <p class="font-sans text-xs sm:text-sm text-mauveSoft mt-1.5 leading-relaxed">
+              Parish Hall
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         7. VENUE & ACTIONS CARD (GOOGLE MAPS & ADD TO CALENDAR)
+         =================================================================== -->
+    <section class="reveal bg-ivory/92 backdrop-blur-sm rounded-3xl border border-warmGold/35 p-7 sm:p-11 text-center shadow-floral">
+      <p class="font-sans text-[11px] uppercase tracking-[0.26em] text-roseGold font-semibold mb-1">
+        Where We Celebrate
+      </p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-mauve mb-6">
+        Venue &amp; Directions
+      </h2>
+
+      <!-- Venue Details Box -->
+      <div class="max-w-lg mx-auto bg-blush/80 rounded-2xl border border-warmGold/30 p-6 mb-7">
+        <div class="w-11 h-11 mx-auto rounded-full bg-ivory border border-warmGold/40 flex items-center justify-center mb-3 text-roseGold">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v6"/>
+            <path d="M9 5h6"/>
+            <path d="M4 22V12l8-4 8 4v10"/>
+            <path d="M10 22v-5a2 2 0 0 1 4 0v5"/>
+          </svg>
+        </div>
+        <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-mauve">
+          Sacred Heart Church, Ayavana
+        </h3>
+        <p class="font-sans text-xs sm:text-sm text-mauveSoft mt-2">
+          Sunday, 27th December 2026 &bull; 11:30 AM
+        </p>
+        <p class="font-serif italic text-base text-roseGold mt-1.5">
+          Followed by Reception at the Parish Hall
+        </p>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <a href="https://www.google.com/maps/search/?api=1&query=Sacred+Heart+Church+Ayavana"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full rose-gold-gradient text-white font-sans text-xs sm:text-sm font-medium uppercase tracking-[0.14em] shadow-gold-glow hover:brightness-105 active:scale-95 transition-all">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span>Get Directions</span>
+        </a>
+
+        <button id="add-to-calendar-btn"
+                type="button"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-blush hover:bg-blushDeep border border-roseGold/40 text-mauve font-sans text-xs sm:text-sm font-medium uppercase tracking-[0.14em] active:scale-95 transition-all cursor-pointer">
+          <svg class="w-4 h-4 text-roseGold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+            <line x1="12" y1="14" x2="12" y2="18"/>
+            <line x1="10" y1="16" x2="14" y2="16"/>
+          </svg>
+          <span>Add to Calendar</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         8. BEST COMPLIMENTS CARD
+         =================================================================== -->
+    <section class="reveal relative bg-gradient-to-br from-blush/85 via-ivory to-blushDeep/60 rounded-3xl border border-warmGold/40 p-7 sm:p-10 text-center shadow-floral overflow-hidden">
+      <div class="pointer-events-none absolute inset-2.5 rounded-2xl border border-roseGold/20"></div>
+
+      <svg class="w-8 h-8 mx-auto mb-2.5 text-roseGold/85" viewBox="0 0 36 36" fill="none">
+        <path d="M18 4 C19.5 11, 25 16.5, 32 18 C25 19.5, 19.5 25, 18 32 C16.5 25, 11 19.5, 4 18 C11 16.5, 16.5 11, 18 4 Z" fill="#f9e2e7" stroke="#b76e79" stroke-width="1.1"/>
+        <circle cx="18" cy="18" r="2.5" fill="#d4a373"/>
+      </svg>
+
+      <p class="relative z-10 font-sans text-[11px] uppercase tracking-[0.26em] text-roseGold font-semibold mb-3">
+        Best Compliments From
+      </p>
+
+      <p class="relative z-10 font-serif text-2xl sm:text-3xl font-semibold text-mauve tracking-wide">
+        Anitta<span class="text-warmGold mx-2.5">&middot;</span>Elizabeth<span class="text-warmGold mx-2.5">&middot;</span>Ans
+      </p>
+    </section>
+
+    <!-- ===================================================================
+         9. WARM CLOSING FOOTER
+         =================================================================== -->
+    <footer class="reveal text-center pt-3 pb-24 px-4">
+      <div class="flex items-center justify-center gap-3 mb-6">
+        <span class="h-px w-16 bg-gradient-to-r from-transparent to-warmGold/60"></span>
+        <svg class="w-5 h-5 text-roseGold/80" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" opacity="0.7"/>
+        </svg>
+        <span class="h-px w-16 bg-gradient-to-l from-transparent to-warmGold/60"></span>
+      </div>
+
+      <p class="font-serif italic text-xl sm:text-2xl text-mauve max-w-lg mx-auto leading-relaxed mb-4">
+        We look forward to celebrating this blessed day with you.
+      </p>
+
+      <p class="font-script text-4xl sm:text-5xl text-roseGold mt-2">
+        Abex &amp; Mariya
+      </p>
+
+      <p class="font-sans text-[11px] uppercase tracking-[0.22em] text-mauveSoft/75 mt-4">
+        Holy Baptism of Serah Clare Abex &bull; 27.12.2026
+      </p>
+    </footer>
+  </main>
+
+  <!-- =====================================================================
+       10. FLOATING MUSIC TOGGLE PILL ("Sai Pallavi's Intro · Amaran")
+       ===================================================================== -->
+  <button id="music-toggle-btn"
+          type="button"
+          aria-label="Play or Pause Background Music"
+          class="fixed bottom-4 right-4 z-40 flex items-center gap-2.5 pl-2.5 pr-4 py-2 rounded-full bg-ivory/95 backdrop-blur-md border border-roseGold/45 shadow-floral hover:brightness-98 active:scale-95 transition-all cursor-pointer">
+
+    <!-- Circular Play/Pause Icon Badge -->
+    <span id="music-icon-ring"
+          class="w-9 h-9 rounded-full rose-gold-gradient text-white flex items-center justify-center shrink-0 transition-all">
+      <!-- Pause Icon (shown while playing) -->
+      <svg id="icon-music-pause" class="hidden w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+        <rect x="6" y="4" width="4" height="16" rx="1"/>
+        <rect x="14" y="4" width="4" height="16" rx="1"/>
+      </svg>
+      <!-- Music / Play Icon (shown while paused) -->
+      <svg id="icon-music-play" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13"/>
+        <circle cx="6" cy="18" r="3"/>
+        <circle cx="18" cy="16" r="3"/>
+      </svg>
+    </span>
+
+    <!-- Track Title & Play/Pause State -->
+    <span class="flex flex-col text-left leading-tight">
+      <span class="font-sans text-[11px] font-semibold text-mauve whitespace-nowrap">
+        music
+      </span>
+      <span id="music-status-label" class="font-sans text-[10px] text-roseGold">
+        Paused
+      </span>
+    </span>
+  </button>
+
+  <!-- Subtle Toast Notification (used for Calendar Download confirmation) -->
+  <div id="toast-banner"
+       role="status"
+       aria-live="polite"
+       class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-mauve text-ivory font-sans text-xs tracking-wide shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-2">
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: SLIDESHOW, MUSIC ENGINE, COUNTDOWN, CALENDAR & EFFECTS
+       ===================================================================== -->
+  <script>
+    /* =====================================================================
+       HOSTED PHOTOS CONFIGURATION (FOR GITHUB PAGES)
+       Place your photos in the same folder as index.html and list their
+       exact filenames below (case-sensitive). You can add as many as you like!
+       ===================================================================== */
+    const HOSTED_PHOTOS = ['photo1.jpg', 'photo2.jpg', 'photo3.jpg'];
+
+    /* Hosted background music filename (place in the same folder as index.html) */
+    const HOSTED_MUSIC_FILE = 'sai-pallavi-intro.mp3';
+
+    /* =====================================================================
+       UTILITY: SUBTLE TOAST NOTIFICATION (REPLACES NATIVE ALERT)
+       ===================================================================== */
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast-banner');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 3200);
+    }
+
+    /* =====================================================================
+       1. AUTOMATIC MULTI-PHOTO SLIDESHOW ENGINE
+       ===================================================================== */
+    const Slideshow = (() => {
+      const SLIDE_INTERVAL_MS = 3500;
+      const track = document.getElementById('slides-track');
+      const fallback = document.getElementById('monogram-fallback');
+      const prevBtn = document.getElementById('slide-prev-btn');
+      const nextBtn = document.getElementById('slide-next-btn');
+      const dotsContainer = document.getElementById('slide-dots');
+      const viewport = document.getElementById('slideshow-viewport');
+
+      let loadedUrls = [];
+      let currentIndex = 0;
+      let autoTimer = null;
+      let touchStartX = 0;
+
+      /** Preload an image URL and resolve with the URL if valid, or null if missing */
+      function checkImage(url) {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => resolve(url);
+          img.onerror = () => resolve(null);
+          img.src = url;
+        });
+      }
+
+      /** Render slides, arrows, and dot indicators once valid photos are found */
+      function renderSlides() {
+        if (loadedUrls.length === 0) {
+          // Keep the graceful floral monogram fallback visible
+          return;
+        }
+
+        fallback.classList.add('hidden');
+        track.classList.remove('hidden');
+        track.innerHTML = '';
+        dotsContainer.innerHTML = '';
+
+        loadedUrls.forEach((url, idx) => {
+          const slide = document.createElement('div');
+          slide.className = 'slide-item' + (idx === 0 ? ' active' : '');
+
+          const img = document.createElement('img');
+          img.src = url;
+          img.alt = `Serah Clare Abex portrait ${idx + 1}`;
+          img.className = 'w-full h-full object-cover';
+          slide.appendChild(img);
+          track.appendChild(slide);
+
+          // Create dot indicator
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.setAttribute('aria-label', `View photo ${idx + 1}`);
+          dot.className = idx === 0
+            ? 'w-2.5 h-2 rounded-full bg-ivory transition-all duration-300 cursor-pointer'
+            : 'w-2 h-2 rounded-full bg-ivory/50 hover:bg-ivory/80 transition-all duration-300 cursor-pointer';
+          dot.addEventListener('click', () => {
+            goTo(idx);
+            restartAuto();
+          });
+          dotsContainer.appendChild(dot);
+        });
+
+        // Show navigation arrows & dots only when there are 2 or more photos
+        if (loadedUrls.length > 1) {
+          prevBtn.classList.remove('hidden');
+          prevBtn.classList.add('flex');
+          nextBtn.classList.remove('hidden');
+          nextBtn.classList.add('flex');
+          dotsContainer.classList.remove('hidden');
+          startAuto();
+        }
+      }
+
+      /** Transition smoothly to a target slide index */
+      function goTo(index) {
+        if (loadedUrls.length <= 1) return;
+        const slides = track.querySelectorAll('.slide-item');
+        const dots = dotsContainer.querySelectorAll('button');
+        const nextIndex = (index + loadedUrls.length) % loadedUrls.length;
+
+        slides[currentIndex]?.classList.remove('active');
+        slides[nextIndex]?.classList.add('active');
+
+        dots.forEach((dot, idx) => {
+          dot.className = idx === nextIndex
+            ? 'w-3 h-2 rounded-full bg-ivory transition-all duration-300 cursor-pointer'
+            : 'w-2 h-2 rounded-full bg-ivory/50 hover:bg-ivory/80 transition-all duration-300 cursor-pointer';
+        });
+
+        currentIndex = nextIndex;
+      }
+
+      function startAuto() {
+        stopAuto();
+        if (loadedUrls.length > 1) {
+          autoTimer = setInterval(() => goTo(currentIndex + 1), SLIDE_INTERVAL_MS);
+        }
+      }
+
+      function stopAuto() {
+        if (autoTimer) {
+          clearInterval(autoTimer);
+          autoTimer = null;
+        }
+      }
+
+      function restartAuto() {
+        stopAuto();
+        startAuto();
+      }
+
+      /** Attach arrow, hover-pause, and touch swipe listeners */
+      function bindEvents() {
+        prevBtn.addEventListener('click', () => {
+          goTo(currentIndex - 1);
+          restartAuto();
+        });
+
+        nextBtn.addEventListener('click', () => {
+          goTo(currentIndex + 1);
+          restartAuto();
+        });
+
+        // Pause slideshow on hover (desktop)
+        viewport.addEventListener('mouseenter', stopAuto);
+        viewport.addEventListener('mouseleave', startAuto);
+
+        // Touch swipe support (mobile)
+        viewport.addEventListener('touchstart', (e) => {
+          touchStartX = e.changedTouches[0].clientX;
+          stopAuto();
+        }, { passive: true });
+
+        viewport.addEventListener('touchend', (e) => {
+          const deltaX = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(deltaX) > 40) {
+            if (deltaX < 0) goTo(currentIndex + 1);
+            else goTo(currentIndex - 1);
+          }
+          startAuto();
+        }, { passive: true });
+      }
+
+      /** Initialize by checking all configured HOSTED_PHOTOS */
+      async function init() {
+        bindEvents();
+        if (!Array.isArray(HOSTED_PHOTOS) || HOSTED_PHOTOS.length === 0) return;
+        const results = await Promise.all(HOSTED_PHOTOS.map(checkImage));
+        loadedUrls = results.filter(Boolean);
+        renderSlides();
+      }
+
+      return { init };
+    })();
+
+    /* =====================================================================
+       2. BACKGROUND MUSIC ENGINE ("Sai Pallavi's Intro · Amaran")
+       Plays hosted sai-pallavi-intro.mp3 with smooth fade-in.
+       Seamlessly falls back to a warm piano & strings Web Audio melody
+       if the MP3 file is not yet hosted (e.g., during preview).
+       ===================================================================== */
+    const MusicPlayer = (() => {
+      const toggleBtn = document.getElementById('music-toggle-btn');
+      const iconRing = document.getElementById('music-icon-ring');
+      const iconPlay = document.getElementById('icon-music-play');
+      const iconPause = document.getElementById('icon-music-pause');
+      const statusLabel = document.getElementById('music-status-label');
+
+      let isPlaying = false;
+      let mp3Available = null; // null = unknown, true = loaded, false = fallback
+      let audioEl = null;
+      let fadeInterval = null;
+
+      // Web Audio API fallback state
+      let audioCtx = null;
+      let masterGain = null;
+      let melodyTimer = null;
+      let stepIndex = 0;
+
+      // Gentle, warm romantic piano-and-strings progression (D Major / B Minor feel)
+      const MELODY_PHRASE = [
+        { lead: 587.33, harmony: 293.66, bass: 146.83, dur: 1.4 }, // D5 / D4 / D3
+        { lead: 659.25, harmony: 329.63, bass: 146.83, dur: 0.9 }, // E5
+        { lead: 739.99, harmony: 369.99, bass: 220.00, dur: 1.6 }, // F#5 / A3
+        { lead: 659.25, harmony: 329.63, bass: 220.00, dur: 1.0 }, // E5
+        { lead: 587.33, harmony: 293.66, bass: 246.94, dur: 1.5 }, // D5 / B3
+        { lead: 493.88, harmony: 246.94, bass: 246.94, dur: 1.1 }, // B4
+        { lead: 440.00, harmony: 220.00, bass: 196.00, dur: 1.7 }, // A4 / G3
+        { lead: 493.88, harmony: 246.94, bass: 196.00, dur: 1.0 }, // B4
+        { lead: 587.33, harmony: 293.66, bass: 220.00, dur: 1.4 }, // D5 / A3
+        { lead: 659.25, harmony: 329.63, bass: 220.00, dur: 1.1 }, // E5
+        { lead: 587.33, harmony: 293.66, bass: 146.83, dur: 2.0 }, // D5 / D3
+      ];
+
+      /** Update Play/Pause button UI */
+      function updateUI(playing) {
+        isPlaying = playing;
+        if (playing) {
+          iconPlay.classList.add('hidden');
+          iconPause.classList.remove('hidden');
+          iconRing.classList.add('music-playing');
+          statusLabel.textContent = 'Playing';
+        } else {
+          iconPlay.classList.remove('hidden');
+          iconPause.classList.add('hidden');
+          iconRing.classList.remove('music-playing');
+          statusLabel.textContent = 'Paused';
+        }
+      }
+
+      /** Smoothly fade HTMLAudioElement volume up to target */
+      function fadeInAudio(el, targetVol = 0.72, durationMs = 1400) {
+        clearInterval(fadeInterval);
+        el.volume = 0.02;
+        const steps = 28;
+        const stepTime = durationMs / steps;
+        const stepIncrement = (targetVol - el.volume) / steps;
+
+        fadeInterval = setInterval(() => {
+          if (!el || el.paused) {
+            clearInterval(fadeInterval);
+            return;
+          }
+          const nextVol = Math.min(targetVol, el.volume + stepIncrement);
+          el.volume = nextVol;
+          if (nextVol >= targetVol) {
+            clearInterval(fadeInterval);
+          }
+        }, stepTime);
+      }
+
+      /** Synthesize one warm piano + soft string pad note (fallback engine) */
+      function playFallbackNote(note) {
+        if (!audioCtx || !masterGain) return;
+        const now = audioCtx.currentTime;
+
+        // Soft Piano Voice (Triangle + Sine harmonic)
+        const pianoOsc = audioCtx.createOscillator();
+        const pianoGain = audioCtx.createGain();
+        pianoOsc.type = 'triangle';
+        pianoOsc.frequency.setValueAtTime(note.lead, now);
+
+        pianoGain.gain.setValueAtTime(0.001, now);
+        pianoGain.gain.linearRampToValueAtTime(0.14, now + 0.06);
+        pianoGain.gain.exponentialRampToValueAtTime(0.0008, now + note.dur + 0.7);
+
+        pianoOsc.connect(pianoGain);
+        pianoGain.connect(masterGain);
+        pianoOsc.start(now);
+        pianoOsc.stop(now + note.dur + 0.75);
+
+        // Warm String Pad Voice (Soft Sine Harmony + Bass)
+        [note.harmony, note.bass].forEach((freq, i) => {
+          const padOsc = audioCtx.createOscillator();
+          const padGain = audioCtx.createGain();
+          padOsc.type = 'sine';
+          padOsc.frequency.setValueAtTime(freq, now);
+
+          const peak = i === 0 ? 0.065 : 0.05;
+          padGain.gain.setValueAtTime(0.0005, now);
+          padGain.gain.linearRampToValueAtTime(peak, now + 0.45);
+          padGain.gain.exponentialRampToValueAtTime(0.0005, now + note.dur + 0.9);
+
+          padOsc.connect(padGain);
+          padGain.connect(masterGain);
+          padOsc.start(now);
+          padOsc.stop(now + note.dur + 0.95);
+        });
+      }
+
+      function startFallbackMelody() {
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+
+          if (!audioCtx) {
+            audioCtx = new AudioContextClass();
+            masterGain = audioCtx.createGain();
+            masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            masterGain.connect(audioCtx.destination);
+          }
+
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+
+          masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+          masterGain.gain.linearRampToValueAtTime(0.85, audioCtx.currentTime + 1.0);
+
+          const scheduleNext = () => {
+            if (!isPlaying) return;
+            const note = MELODY_PHRASE[stepIndex % MELODY_PHRASE.length];
+            playFallbackNote(note);
+            stepIndex++;
+            melodyTimer = setTimeout(scheduleNext, note.dur * 1000);
+          };
+
+          updateUI(true);
+          clearTimeout(melodyTimer);
+          scheduleNext();
+        } catch (err) {
+          updateUI(false);
+        }
+      }
+
+      function stopFallbackMelody() {
+        clearTimeout(melodyTimer);
+        melodyTimer = null;
+        if (audioCtx && masterGain) {
+          masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+          masterGain.gain.linearRampToValueAtTime(0.0001, audioCtx.currentTime + 0.35);
+        }
+      }
+
+      /** Attempt to play hosted MP3, falling back seamlessly if unavailable */
+      async function play() {
+        if (isPlaying) return;
+
+        // If we already know the MP3 isn't present, go straight to the gentle fallback
+        if (mp3Available === false) {
+          startFallbackMelody();
+          return;
+        }
+
+        try {
+          if (!audioEl) {
+            audioEl = new Audio(HOSTED_MUSIC_FILE);
+            audioEl.loop = true;
+            audioEl.preload = 'auto';
+          }
+
+          await audioEl.play();
+          mp3Available = true;
+          fadeInAudio(audioEl, 0.72, 1400);
+          updateUI(true);
+        } catch (err) {
+          // MP3 missing or blocked -> seamlessly start warm piano & strings fallback
+          mp3Available = false;
+          startFallbackMelody();
+        }
+      }
+
+      function pause() {
+        if (!isPlaying) return;
+        clearInterval(fadeInterval);
+        if (audioEl && !audioEl.paused) {
+          audioEl.pause();
+        }
+        stopFallbackMelody();
+        updateUI(false);
+      }
+
+      function toggle() {
+        if (isPlaying) pause();
+        else play();
+      }
+
+      toggleBtn.addEventListener('click', toggle);
+
+      return { play, pause, toggle };
+    })();
+
+    /* =====================================================================
+       3. OPENING COVER REVEAL HANDLER
+       ===================================================================== */
+    function initOpeningCover() {
+      const overlay = document.getElementById('opening-overlay');
+      const openBtn = document.getElementById('open-invitation-btn');
+
+      openBtn.addEventListener('click', () => {
+        overlay.classList.add('opened');
+        document.body.classList.remove('locked');
+        MusicPlayer.play();
+      });
+    }
+
+    /* =====================================================================
+       4. LIVE COUNTDOWN TIMER (Sunday, Dec 27, 2026 · 11:30 AM IST)
+       ===================================================================== */
+    function initCountdown() {
+      const targetTime = new Date('2026-12-27T11:30:00+05:30').getTime();
+      const daysEl = document.getElementById('cd-days');
+      const hoursEl = document.getElementById('cd-hours');
+      const minsEl = document.getElementById('cd-minutes');
+      const secsEl = document.getElementById('cd-seconds');
+      const gridEl = document.getElementById('countdown-grid');
+      const celebrationEl = document.getElementById('countdown-celebration');
+
+      const pad = (n) => String(n).padStart(2, '0');
+
+      function tick() {
+        const diff = targetTime - Date.now();
+        if (diff <= 0) {
+          gridEl.classList.add('hidden');
+          celebrationEl.classList.remove('hidden');
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        daysEl.textContent = pad(days);
+        hoursEl.textContent = pad(hours);
+        minsEl.textContent = pad(minutes);
+        secsEl.textContent = pad(seconds);
+      }
+
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    /* =====================================================================
+       5. ADD TO CALENDAR (.ICS DOWNLOAD GENERATOR)
+       UTC Time: 2026-12-27 06:00:00Z to 09:30:00Z (11:30 AM – 3:00 PM IST)
+       ===================================================================== */
+    function initCalendarDownload() {
+      const btn = document.getElementById('add-to-calendar-btn');
+      btn.addEventListener('click', () => {
+        try {
+          const icsContent = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//Serah Clare Abex//Holy Baptism Invitation//EN',
+            'CALSCALE:GREGORIAN',
+            'METHOD:PUBLISH',
+            'BEGIN:VEVENT',
+            'UID:serah-clare-abex-baptism-20261227@invitation',
+            'DTSTAMP:20261130T000000Z',
+            'DTSTART:20261227T060000Z',
+            'DTEND:20261227T093000Z',
+            'SUMMARY:Holy Baptism of Serah Clare Abex',
+            'LOCATION:Sacred Heart Church, Ayavana',
+            'DESCRIPTION:Holy Baptism Ceremony of Serah Clare Abex at Sacred Heart Church, Ayavana (11:30 AM), followed by Reception at the Parish Hall.',
+            'END:VEVENT',
+            'END:VCALENDAR'
+          ].join('\r\n');
+
+          const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = 'Serah-Clare-Abex-Baptism.ics';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+          showToast('Calendar invite downloaded!');
+        } catch (err) {
+          showToast('Unable to download calendar file.');
+        }
+      });
+    }
+
+    /* =====================================================================
+       6. SUBTLE AMBIENT FALLING ROSE PETALS
+       ===================================================================== */
+    function initPetals() {
+      const container = document.getElementById('petals-container');
+      const petalCount = window.innerWidth < 640 ? 10 : 16;
+      const colors = ['#f9d8e0', '#f4c7d2', '#f7dfe6', '#edd0c4'];
+
+      for (let i = 0; i < petalCount; i++) {
+        const petal = document.createElement('div');
+        petal.className = 'petal';
+
+        const size = 10 + Math.random() * 10;
+        const left = Math.random() * 100;
+        const duration = 12 + Math.random() * 11;
+        const delay = Math.random() * -20;
+        const sway = (Math.random() * 60 - 30).toFixed(0) + 'px';
+        const color = colors[i % colors.length];
+
+        petal.style.left = `${left}vw`;
+        petal.style.width = `${size}px`;
+        petal.style.height = `${size * 1.3}px`;
+        petal.style.animationDuration = `${duration}s`;
+        petal.style.animationDelay = `${delay}s`;
+        petal.style.setProperty('--sway', sway);
+
+        petal.innerHTML = `<svg viewBox="0 0 20 26" fill="none" class="w-full h-full">
+          <path d="M10 1C15 5 19 12 17 19C15 24 10 25 10 25C10 25 5 24 3 19C1 12 5 5 10 1Z" fill="${color}" fill-opacity="0.82"/>
+        </svg>`;
+
+        container.appendChild(petal);
+      }
+    }
+
+    /* =====================================================================
+       7. SMOOTH SCROLL REVEAL OBSERVER
+       ===================================================================== */
+    function initScrollReveal() {
+      const elements = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        elements.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      elements.forEach((el) => observer.observe(el));
+    }
+
+    /* =====================================================================
+       INITIALIZE ALL MODULES ON LOAD
+       ===================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      initOpeningCover();
+      Slideshow.init();
+      initCountdown();
+      initCalendarDownload();
+      initPetals();
+      initScrollReveal();
+    });
+  </script>
+</body>
+</html>
